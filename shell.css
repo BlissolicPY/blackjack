@@ -1,0 +1,42 @@
+/* Layout around the games where everyone bets at once. Colours and controls come from base.css and player.css. */
+.party #game{display:grid;--ctl-h:206px;grid-template-columns:minmax(0,1fr);grid-template-rows:44px var(--pl-h,46px) minmax(0,1fr) var(--ctl-h);max-width:620px}
+.party[data-pane=none] #game,.party[data-pane=locked] #game,.party[data-pane=ask] #game,.party[data-pane=again] #game{--ctl-h:128px}
+.party[data-pane=none] #game{--ctl-h:84px}
+#players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 10px}
+[data-seats="1"] #players{grid-template-columns:1fr}[data-seats="2"] #players{grid-template-columns:1fr 1fr}[data-seats="4"] #players{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+:is([data-seats="5"],[data-seats="6"],[data-seats="7"],[data-seats="8"]).party #game{--pl-h:66px}
+:is([data-seats="5"],[data-seats="6"],[data-seats="7"],[data-seats="8"]) #players{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px}
+:is([data-seats="5"],[data-seats="6"]) #players{grid-template-columns:repeat(3,minmax(0,1fr))}
+:is([data-seats="5"],[data-seats="6"],[data-seats="7"],[data-seats="8"]) .plate{gap:0;padding:0 7px;border-radius:8px;justify-content:center}
+:is([data-seats="5"],[data-seats="6"],[data-seats="7"],[data-seats="8"]) .plate b{font-size:11.5px;line-height:14px}
+:is([data-seats="5"],[data-seats="6"],[data-seats="7"],[data-seats="8"]) .pl1{min-width:0;height:auto}
+:is([data-seats="5"],[data-seats="6"],[data-seats="7"],[data-seats="8"]) .pl2{flex:none;height:auto;font-size:11.5px;line-height:13px}
+[data-seats="4"] .pl2{flex-direction:column;gap:0;font-size:11px;line-height:13px}[data-seats="4"] .plate b{font-size:13px;line-height:15px}[data-seats="4"] .plate{padding:2px 6px}[data-seats="4"].party #game{--pl-h:54px}
+.plate{min-width:0;border:1px solid var(--line);border-radius:10px;padding:4px 7px;display:flex;flex-direction:column;justify-content:center;line-height:17px;transition:border-color .2s}
+.plate.mine{background:var(--panel)}.plate.ready{border-color:#c3c3cc}.plate.away{opacity:.5}.plate.empty{border-style:dashed;color:var(--muted)}
+.plate b{display:block;font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl2{display:flex;justify-content:space-between;gap:3px;letter-spacing:-.02em;font-size:12px;white-space:nowrap;overflow:hidden}.pl2 .c{font-weight:700}.pl2 .b{color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.pl2 .win-t{color:var(--win)}.pl2 .lose-t{color:var(--lose)}
+.plate[data-rank] b,.plate[data-rank] .c{color:var(--rank)}
+#stage{position:relative;min-height:0;min-width:0;overflow:hidden}
+.party .status{top:4px;min-height:38px}
+.party .status.mid{text-align:center;top:14px}.party .status.mid .st p:first-child{font-size:23px;line-height:28px}
+.party .pane{gap:7px;bottom:8px}
+.party .tray{--chip-d:clamp(44px,13.6vw,54px)}
+.party .chipb{position:relative;width:var(--chip-d);height:var(--chip-d)}
+.party .chipb.on{transform:translateY(-3px);box-shadow:0 0 0 2px #000,0 0 0 4.5px var(--text)}
+.maxchip{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2a2a30;border:2px dashed #8d8d97;font-size:13px;font-weight:800}
+.party .btn.sm{min-height:36px}.party .row.deal .btn{min-height:46px}
+.party #p-again .btn,.party #p-ask .btn{height:58px}
+@media (min-height:760px) and (orientation:portrait){.party #game{--ctl-h:222px}.party .btn.sm{min-height:42px}.party .row.deal .btn{min-height:52px}}
+@media (orientation:landscape) and (max-height:600px){
+  .party #game{max-width:none;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);grid-template-rows:44px var(--pl-h,46px) minmax(0,1fr);--ctl-h:auto}
+  .party .top{grid-column:1/3}
+  .party #players{grid-column:2;grid-row:2}.party #stage{grid-column:1;grid-row:2/4}.party #ctl{grid-column:2;grid-row:3}
+}
+@media (min-width:900px) and (min-height:601px){
+  .party .top{grid-column:1/3}
+  .party #game{max-width:1240px;margin:0 auto;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:52px max(60px,var(--pl-h,0px)) minmax(0,1fr)}
+  .party #players{grid-column:2;grid-row:2}.party #stage{grid-column:1;grid-row:2/4}.party #ctl{grid-column:2;grid-row:3;margin-top:10px}
+  .party .pane{bottom:auto;top:66px;gap:10px}.party .tray{--chip-d:52px}
+}

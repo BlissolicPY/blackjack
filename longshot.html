@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" style="background:#000">
+<head>
+<meta charset="utf-8">
+<title>Krillion</title>
+<script>
+// The old address of Krillion. Shared links and seats keep working.
+try { if (localStorage.getItem('bj.game') === 'longshot') localStorage.setItem('bj.game', 'krillion'); } catch {}
+location.replace('krillion.html' + location.search);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=krillion.html"></noscript>
+</head>
+<body></body>
+</html>

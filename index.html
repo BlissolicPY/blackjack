@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" style="background:#000">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<title>Chip Games</title>
+<style>html,body{background:#000;color:#f6f6f7}body>*{visibility:hidden}</style>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="base.css?v=a1e1151e44">
+<link rel="stylesheet" href="player.css?v=a1e1151e44">
+<link rel="stylesheet" href="home.css?v=a1e1151e44">
+<link rel="modulepreload" href="home.js?v=a1e1151e44">
+</head>
+<body>
+
+<main id="home">
+  <header>
+    <h1>Pick a game</h1>
+    <div id="back" hidden><a id="back-btn" class="btn primary"></a><p id="back-note" hidden>Your friends are waiting for you to open it.</p></div>
+  </header>
+  <nav id="tiles" aria-label="Games">
+    <a class="tile" id="t-blackjack" href="blackjack.html"><span class="art" id="art-blackjack" aria-hidden="true"></span><span class="txt"><b>Blackjack</b><span>Beat the dealer to 21</span></span></a>
+    <a class="tile" id="t-roulette" href="roulette.html"><span class="art" id="art-roulette" aria-hidden="true"></span><span class="txt"><b>Roulette</b><span>Spin the wheel</span></span></a>
+    <a class="tile" id="t-krillion" href="krillion.html"><span class="art" id="art-krillion" aria-hidden="true"><svg viewBox="0 0 184 128" aria-hidden="true" focusable="false"><g font-family="-apple-system,Arial,sans-serif" font-weight="800" font-size="19"><rect x="22" y="80" width="62" height="36" rx="8" fill="#2b2b32"/><text x="53" y="105" text-anchor="middle" fill="#a3a3ad">3/1</text><rect x="40" y="44" width="78" height="36" rx="8" fill="#16302b" stroke="#000" stroke-width="3"/><text x="79" y="69" text-anchor="middle" fill="#5fd0b4">33/1</text><rect x="68" y="8" width="96" height="38" rx="8" fill="#ecc35c" stroke="#000" stroke-width="3"/><text x="116" y="34" text-anchor="middle" fill="#17130a">100/1</text></g></svg></span><span class="txt"><b>Krillion</b><span>Trivia where rare answers pay</span></span></a>
+  </nav>
+  <form id="join" novalidate>
+    <label for="code">Have a room code?</label>
+    <div class="join">
+      <input id="code" class="codebox" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="go" placeholder="0000">
+      <button id="join-btn" class="btn" type="submit">Join</button>
+    </div>
+    <p id="msg" role="status"></p>
+  </form>
+  <p class="fine">Play chips only. No real money.</p>
+</main>
+
+<noscript>This site needs JavaScript.</noscript>
+<script type="module" src="home.js?v=a1e1151e44"></script>
+</body>
+</html>

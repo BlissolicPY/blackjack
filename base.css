@@ -1,0 +1,43 @@
+/* Shared look: colours, reset, cards, chips. Sizes come from --card-w and --chip-d. */
+:root{
+  --bg:#000; --panel:#111113; --panel-2:#1c1c20; --line:#2c2c31; --text:#f6f6f7; --muted:#a3a3ad;
+  --win:#43d787; --lose:#ff6259; --push:#c3c3cc; --gold:#ecc35c;
+  --rank1:#E8BE4F; --rank2:#C9CED6; --rank3:#CE8652;
+  --card-w:72px; --chip-d:56px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body{font-family:var(--font);font-size:16px;line-height:1.3;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+h1,h2,h3,p,ul,ol{margin:0;padding:0;font-size:inherit;font-weight:inherit}
+ul,ol{list-style:none}
+button,input{font:inherit;color:inherit;margin:0}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+
+.card{position:relative;flex:none;width:var(--card-w);height:calc(var(--card-w)*1.4);perspective:calc(var(--card-w)*8)}
+.card-inner{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,.1,.2,1)}
+.card-inner.down{transform:rotateY(180deg)}
+.card-face,.card-back{position:absolute;inset:0;border-radius:calc(var(--card-w)*.09);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.card-face{background:#fafaf8;color:#131316;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.card-face.red{color:#cf1f2e}
+.card-back{transform:rotateY(180deg);background:#23262f;border:calc(var(--card-w)*.055) solid #eceae4;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.card-back::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#3b4050 0 1.5px,transparent 1.5px 6px),repeating-linear-gradient(-45deg,#3b4050 0 1.5px,transparent 1.5px 6px)}
+.card-idx{position:absolute;left:calc(var(--card-w)*.07);top:calc(var(--card-w)*.05);display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:calc(var(--card-w)*.42);line-height:1;letter-spacing:-.06em}
+.card-idx svg{display:block;width:calc(var(--card-w)*.27);height:calc(var(--card-w)*.27);margin-top:calc(var(--card-w)*.03)}
+.card-idx .ten{font-size:.86em;letter-spacing:-.1em;margin-left:-.08em;line-height:1.16}
+.card-pip{position:absolute;right:calc(var(--card-w)*.09);bottom:calc(var(--card-w)*.1);width:calc(var(--card-w)*.54);height:calc(var(--card-w)*.54)}
+.card-pip svg{display:block;width:100%;height:100%}
+
+.chip{display:block;flex:none;width:var(--chip-d);height:var(--chip-d)}
+.chip svg{display:block;width:100%;height:100%}
+.stack{display:inline-flex;align-items:flex-end;flex:none}
+.stack svg{display:block;width:var(--chip-d);height:auto;overflow:visible}
+.stack svg + svg{margin-left:calc(var(--chip-d)*-.12)}
+
+@media (prefers-reduced-motion:reduce){
+  .card-inner{transition:none}
+}
